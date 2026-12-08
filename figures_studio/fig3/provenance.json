@@ -1,0 +1,28 @@
+{
+  "stem": "fig3",
+  "preset": "ieee_journal",
+  "style_version": "V2_LaTeX_Serif_Ortho",
+  "generated_utc": "2026-12-08T19:05:01.532447+00:00",
+  "dpi_png": 600,
+  "outputs": {
+    "pdf": {
+      "file": "fig3.pdf",
+      "sha256": "d02ff63fcb903645f513d30d5b095bd36606cb886cba23778e5cb02e86c61d73"
+    },
+    "svg": {
+      "file": "fig3.svg",
+      "sha256": "6121a452dbcf3dbd2bf1eb3177c34de7e15c74249478d45eb8e5ac45b9a9b4d0"
+    },
+    "png": {
+      "file": "fig3.png",
+      "sha256": "5ec5a96880e7765e6914a25f82560a2a8b1bd50cddfbd6fe65fe87b83a8156d8"
+    }
+  },
+  "source_csvs": [
+    {
+      "path": "plot_data.csv",
+      "sha256": "84265264b4c6e012ce84f43c3fc6b0edad6c77e91c10003a789746798ebe4f41"
+    }
+  ],
+  "notes": "Sign-certificate rate across true gradient margins and declared bias envelopes"
+}

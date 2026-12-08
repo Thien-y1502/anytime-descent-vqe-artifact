@@ -1,0 +1,28 @@
+{
+  "stem": "fig2",
+  "preset": "ieee_journal",
+  "style_version": "V2_LaTeX_Serif_Ortho",
+  "generated_utc": "2026-12-08T19:04:59.995018+00:00",
+  "dpi_png": 600,
+  "outputs": {
+    "pdf": {
+      "file": "fig2.pdf",
+      "sha256": "099877d7ddd01a65bd991c4546bd1c4a21828a3c1d9031c0329029a694173306"
+    },
+    "svg": {
+      "file": "fig2.svg",
+      "sha256": "8ae19c97659f4678d02798739d717b7dd9fea83d015224a93baa95eacd1319c5"
+    },
+    "png": {
+      "file": "fig2.png",
+      "sha256": "f66aeac401716ca8096db92ecadb182259fa7409e7974aa94ba358ce2a6c7777"
+    }
+  },
+  "source_csvs": [
+    {
+      "path": "plot_data.csv",
+      "sha256": "1af52c6b5192ea45c1d96f6604a3264e0bce09e7b65e6ce5270c1e450a54da5e"
+    }
+  ],
+  "notes": "Optional-inspection familywise noncoverage across 2,000 trajectories at nominal alpha=0.05"
+}

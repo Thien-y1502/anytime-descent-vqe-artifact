@@ -1,0 +1,3 @@
+condition,aqdc_mean,fixed_mean,diff_mean,diff_ci_low,diff_ci_high,obj_diff_mean
+Unbiased,0.0,0.867,-0.867,-1.000,-0.700,0.0361
+Bounded readout bias,0.0,1.433,-1.433,-1.667,-1.200,0.2507

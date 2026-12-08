@@ -1,0 +1,52 @@
+\documentclass[border=4pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{mathptmx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+
+\definecolor{oiBlue}{HTML}{0072B2}
+\definecolor{oiSky}{HTML}{56B4E9}
+\definecolor{oiGreen}{HTML}{009E73}
+\definecolor{oiAmber}{HTML}{E69F00}
+\definecolor{oiVerm}{HTML}{D55E00}
+\definecolor{oiSlate}{HTML}{334155}
+\definecolor{fillBlue}{HTML}{EFF6FB}
+\definecolor{fillGreen}{HTML}{ECFDF5}
+\definecolor{fillAmber}{HTML}{FFFBEB}
+\definecolor{fillVerm}{HTML}{FFF5F0}
+
+\begin{document}
+\rmfamily
+\begin{tikzpicture}[
+    every node/.style={font=\rmfamily\normalsize},
+    s_meas/.style={draw=oiBlue, line width=0.95pt, rounded corners=3pt, fill=fillBlue, align=center, inner sep=5pt, minimum height=17mm, minimum width=31mm},
+    s_eproc/.style={draw=oiBlue, line width=0.95pt, rounded corners=3pt, fill=fillBlue, align=center, inner sep=5pt, minimum height=17mm, minimum width=33mm},
+    s_grad/.style={draw=oiAmber!85!black, line width=0.95pt, rounded corners=3pt, fill=fillAmber, align=center, inner sep=5pt, minimum height=17mm, minimum width=33mm},
+    s_cert/.style={draw=oiSlate, line width=1.05pt, rounded corners=3pt, fill=white, align=center, inner sep=5pt, minimum height=17mm, minimum width=34mm},
+    d_acc/.style={draw=oiGreen, line width=1.05pt, rounded corners=3pt, fill=fillGreen, align=center, inner sep=5pt, minimum height=13mm, minimum width=37mm},
+    d_abs/.style={draw=oiVerm, line width=1.0pt, rounded corners=3pt, fill=fillVerm, align=center, inner sep=5pt, minimum height=13mm, minimum width=37mm},
+    arrow/.style={-{Stealth[length=2.3mm,width=1.5mm]}, line width=0.95pt, draw=oiSlate},
+    lbl/.style={font=\rmfamily\small\bfseries, fill=white, inner sep=1.5pt}
+]
+
+\node[s_meas] (m) {\textbf{Finite-Shot}\\$\theta_t \pm \pi/2$ streams\\$X_{a,n}\in\{\pm 1\}$};
+\node[s_eproc, right=7mm of m] (e) {\textbf{E-Process}\\$E_{a,n}(q) < \alpha_a^{-1}$\\mean set $\mathcal{C}_{a,n}$};
+\node[s_grad, right=7mm of e] (g) {\textbf{Gradient Set}\\Shift image $+ [-b_t,b_t]$\\box $\mathcal{G}_t$};
+\node[s_cert, right=7mm of g] (c) {\textbf{Descent Certificate}\\$U_{\mathcal{G}_t}(d_t) = \sigma_{\mathcal{G}_t}(d_t)$\\$+\frac{L}{2}\|d_t\|_2^2$};
+
+% Orthogonal --| branches
+\node[d_acc, right=16mm of c, yshift=10mm] (acc) {\textbf{Accept Update}\\$\theta_{t+1} = \theta_t + d_t$\\(descent on $\Omega_\delta$)};
+\node[d_abs, right=16mm of c, yshift=-10mm] (abs) {\textbf{Abstain}\\$\theta_{t+1} = \theta_t$\\(sign uncertified)};
+
+\draw[arrow] (m.east) -- (e.west);
+\draw[arrow] (e.east) -- (g.west);
+\draw[arrow] (g.east) -- (c.west);
+
+\coordinate (split) at ($(c.east) + (6mm, 0)$);
+\draw[line width=0.95pt, draw=oiSlate] (c.east) -- (split);
+\draw[arrow] (split) |- node[lbl, pos=0.72, above=1.5pt, text=oiGreen]{$U < 0$} (acc.west);
+\draw[arrow] (split) |- node[lbl, pos=0.72, below=1.5pt, text=oiVerm]{$U \ge 0$} (abs.west);
+
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,11 @@
+panel,label,margin_or_cond,val,ci_low,ci_high,aux
+a,False-descent diff,Unbiased,-0.867,-1.000,-0.700,
+a,False-descent diff,Bounded bias,-1.433,-1.667,-1.200,
+a,Final-obj diff,Unbiased,0.0361,,,
+a,Final-obj diff,Bounded bias,0.2507,,,
+b,Tested margin (0.02/0),0.020,3310.7,,,0.000
+b,Tested margin (0.05/0),0.050,529.3,,,0.000
+b,Tested margin (0.10/0),0.100,132.0,,,0.000
+b,Tested margin (0.20/0.075),0.125,84.3,,,0.025
+b,Tested margin (0.20/0.025),0.175,42.8,,,0.125
+b,Tested margin (0.20/0),0.200,32.7,,,0.300

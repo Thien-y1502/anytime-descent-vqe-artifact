@@ -1,0 +1,28 @@
+{
+  "stem": "fig4",
+  "preset": "ieee_journal",
+  "style_version": "V2_LaTeX_Serif_Ortho",
+  "generated_utc": "2026-12-08T19:05:03.078479+00:00",
+  "dpi_png": 600,
+  "outputs": {
+    "pdf": {
+      "file": "fig4.pdf",
+      "sha256": "cbcb3b30289a65bb9212b7bf92e1bce89dc3075255da52d5418dc361e9e38b81"
+    },
+    "svg": {
+      "file": "fig4.svg",
+      "sha256": "be4678dcf383c74b1e7819530ec3342b600c5eae7101448ee7fae4e82fdf5a5c"
+    },
+    "png": {
+      "file": "fig4.png",
+      "sha256": "e782d3e78f265927cd1734dcb3be64699316f3ca228e501b73298c038d4f86ce"
+    }
+  },
+  "source_csvs": [
+    {
+      "path": "plot_data.csv",
+      "sha256": "4a6d424c9e1c410470516666024bc078890a7af836f7da6574b4004d564b5ef2"
+    }
+  ],
+  "notes": "False-descent steps per run across 30 runs per method under matched 10,240-shot budget and R=0.35 cap"
+}
