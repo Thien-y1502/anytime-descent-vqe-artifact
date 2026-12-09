@@ -17,7 +17,7 @@ apply_style(preset="ieee_journal", base_font=9.5, title_font=10.5, tick_font=9.0
 csv_path = OUT / "plot_data.csv"
 rows = list(csv.DictReader(csv_path.open(encoding="utf-8")))
 
-fig, ax = plt.subplots(figsize=(4.8, 3.05), constrained_layout=True)
+fig, ax = plt.subplots(figsize=(4.55, 3.05), constrained_layout=True)
 styles = [
     ("0.0", r"Bias $= 0$", OI["blue"], "o", "-", -0.0025),
     ("0.025", r"Bias $= 0.025$", OI["gold"], "s", "--", 0.0),
