@@ -10,7 +10,7 @@ for cand in [OUT.parent, PAPER_DIR.parent / "_SHARED_Q1_STUDIO_V2"]:
     if (cand / "q1_figure_kit.py").exists():
         sys.path.insert(0, str(cand))
         break
-from q1_figure_kit import OI, apply_style, style_axes, ortho_callout, export_figure, place_top_legend
+from q1_figure_kit import OI, apply_style, style_axes, add_clean_lateral_callout, export_figure, place_panel_top_legend
 
 apply_style(preset="ieee_journal", base_font=9.5, title_font=10.5, tick_font=9.0, legend_font=9.0)
 
@@ -20,7 +20,7 @@ pa_fd = [r for r in rows if r["panel"] == "a" and r["label"] == "False-descent d
 pa_ob = [r for r in rows if r["panel"] == "a" and r["label"] == "Final-obj diff"]
 pb = [r for r in rows if r["panel"] == "b"]
 
-fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.25, 3.55), gridspec_kw={"width_ratios": [1.05, 1.25]})
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.25, 3.30), gridspec_kw={"width_ratios": [1.05, 1.25]}, constrained_layout=True)
 
 # Panel (a): Matched-budget safety-progress trade-off (AQDC - FIXED)
 conds = [r["margin_or_cond"] for r in pa_fd]
@@ -60,14 +60,16 @@ a_pts = np.array([0.02, 0.05, 0.10, 0.125, 0.175, 0.200])
 n_pts = kl_val / (a_pts * np.log((1.0 + a_pts) / (1.0 - a_pts)))
 ax2.scatter(a_pts, n_pts, marker="D", s=46, color=OI["gold"], edgecolor=OI["black"], linewidth=0.7, zorder=5, label="Tested margins ($a = \\gamma - \\beta$)")
 
-ortho_callout(
+add_clean_lateral_callout(
     ax2,
-    r"Small margins ($a \leq 0.05$)" + "\nexceed 256-shot bound",
     xy=(0.05, n_pts[1]),
-    xytext=(0.140, 560),
+    xytext=(0.135, 1300),
+    text=r"Small margins ($a \leq 0.05$)" + "\nexceed 256-shot bound",
     color=OI["slate"],
-    mode="hv",
-    fontsize=9.0,
+    side="right",
+    ha="center",
+    shrinkB=7.0,
+    fontsize=8.6,
     bold=False,
 )
 
@@ -80,8 +82,8 @@ ax2.set_title("(b) Sequential Sign-Testing Shot Bound", fontsize=10.0, pad=6)
 style_axes(ax2, grid="major")
 ax2.xaxis.grid(False)
 
-fig.tight_layout(w_pad=1.6)
-place_top_legend(fig, ncol=3, y=1.01, fontsize=8.6)
+place_panel_top_legend(ax1, ncol=1, fontsize=8.2, title_above=False)
+place_panel_top_legend(ax2, ncol=2, fontsize=8.0, title_above=False)
 export_figure(
     fig,
     OUT,

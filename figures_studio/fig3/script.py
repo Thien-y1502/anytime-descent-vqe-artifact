@@ -10,36 +10,38 @@ for cand in [OUT.parent, PAPER_DIR.parent / "_SHARED_Q1_STUDIO_V2"]:
     if (cand / "q1_figure_kit.py").exists():
         sys.path.insert(0, str(cand))
         break
-from q1_figure_kit import OI, apply_style, style_axes, ortho_callout, export_figure, place_top_legend
+from q1_figure_kit import OI, apply_style, style_axes, add_clean_lateral_callout, export_figure, place_top_legend
 
 apply_style(preset="ieee_journal", base_font=9.5, title_font=10.5, tick_font=9.0, legend_font=9.0)
 
 csv_path = OUT / "plot_data.csv"
 rows = list(csv.DictReader(csv_path.open(encoding="utf-8")))
 
-fig, ax = plt.subplots(figsize=(4.8, 3.30))
+fig, ax = plt.subplots(figsize=(4.8, 3.05), constrained_layout=True)
 styles = [
-    ("0.0", "Bias bound = 0", OI["blue"], "o", "-"),
-    ("0.025", "Bias bound = 0.025", OI["gold"], "s", "--"),
-    ("0.075", "Bias bound = 0.075", OI["green"], "^", ":"),
+    ("0.0", r"Bias $= 0$", OI["blue"], "o", "-", -0.0025),
+    ("0.025", r"Bias $= 0.025$", OI["gold"], "s", "--", 0.0),
+    ("0.075", r"Bias $= 0.075$", OI["green"], "^", ":", 0.0025),
 ]
-for bval, lbl, col, mk, ls in styles:
+for bval, lbl, col, mk, ls, dx in styles:
     sub = [r for r in rows if r["bias"] == bval]
-    x = np.array([float(r["margin"]) for r in sub])
+    x = np.array([float(r["margin"]) for r in sub]) + dx
     y = np.array([float(r["rate"]) for r in sub])
     lo = y - np.array([float(r["ci_low"]) for r in sub])
     hi = np.array([float(r["ci_high"]) for r in sub]) - y
-    ax.errorbar(x, y, yerr=[lo, hi], marker=mk, markersize=6.2, linewidth=1.8, linestyle=ls,
+    ax.errorbar(x, y, yerr=[lo, hi], marker=mk, markersize=6.0, linewidth=1.8, linestyle=ls,
                 color=col, capsize=3.5, elinewidth=1.1, label=lbl)
 
-ortho_callout(
+add_clean_lateral_callout(
     ax,
-    "All runs abstain\nunder 256-shot cap",
-    xy=(0.06, 0.055),
-    xytext=(0.08, 0.175),
+    xy=(0.055, 0.012),
+    xytext=(0.075, 0.175),
+    text="All runs abstain\nunder 256-shot cap",
     color=OI["slate"],
-    mode="vh",
-    fontsize=9.0,
+    side="right",
+    ha="center",
+    shrinkB=5.0,
+    fontsize=8.6,
     bold=False,
 )
 
@@ -52,8 +54,7 @@ ax.set_title("Sign Certification vs. Margin & Declared Bias", fontsize=10.2, pad
 style_axes(ax, grid="major")
 ax.xaxis.grid(False)
 
-fig.tight_layout()
-place_top_legend(fig, ncol=2, y=1.01, fontsize=8.8)
+place_top_legend(fig, ncol=3, y=1.01, fontsize=8.6)
 export_figure(
     fig,
     OUT,

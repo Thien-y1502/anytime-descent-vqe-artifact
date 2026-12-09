@@ -22,7 +22,7 @@ aqdc = np.array([float(r["aqdc_mean"]) for r in rows])
 lo = fixed - np.array([-float(r["diff_ci_high"]) for r in rows])
 hi = np.array([-float(r["diff_ci_low"]) for r in rows]) - fixed
 
-fig, ax = plt.subplots(figsize=(4.4, 3.20))
+fig, ax = plt.subplots(figsize=(4.4, 3.00), constrained_layout=True)
 x = np.arange(len(conds))
 w = 0.34
 b_fix = ax.bar(x - w / 2, fixed, width=w, yerr=[lo, hi], capsize=4.5, color=OI["vermilion"], edgecolor=OI["black"], linewidth=0.7, hatch="//", label="FIXED baseline", error_kw={"elinewidth": 1.2, "ecolor": OI["black"]})
@@ -40,8 +40,7 @@ ax.set_title("Matched-Budget False Descents (10,240 Shots/Run)", fontsize=10.2, 
 style_axes(ax, grid="major")
 ax.xaxis.grid(False)
 
-fig.tight_layout()
-place_top_legend(fig, ncol=2, y=1.01, fontsize=9.0)
+place_top_legend(fig, ncol=2, y=1.01, fontsize=8.8)
 export_figure(
     fig,
     OUT,
