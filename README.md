@@ -2,7 +2,7 @@
 
 **Public Reproducibility Code, Benchmark Data, and Publication Figure Artifact (`v1.0.0`)**
 
-Reproducible simulation parameters, figure datasets, and provenance metadata for Anytime-Valid Descent Certification.
+Anytime-valid e-process calibration sweeps, bias-misspecification falsifiers, four-way matched-budget cosine and entangled TFIM VQE ablations, figure datasets, and provenance metadata.
 
 ## Repository Structure
 

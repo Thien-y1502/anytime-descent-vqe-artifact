@@ -1,0 +1,5 @@
+g_true,b_decl,b_true,trials,cert_correct_rate,cert_false_rate,abstain_rate,true_grad_cover_rate
+0.2,0.025,0.0,200,0.225,0.0,0.775,1.0
+0.2,0.025,0.025,200,0.07,0.0,0.93,1.0
+0.2,0.025,0.12,200,0.0,0.0,1.0,1.0
+0.2,0.025,0.3,200,0.0,0.0,1.0,0.09

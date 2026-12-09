@@ -1,16 +1,13 @@
 {
   "title": "Anytime-Valid Descent Certification for Finite-Shot Variational Quantum Learning Under Bounded Gradient Bias: Reproducibility Code, Benchmark Data, and Vector Figures (v1.0.0)",
-  "description": "Reproducible simulation parameters, figure datasets, and provenance metadata for Anytime-Valid Descent Certification.",
+  "description": "Anytime-valid e-process calibration sweeps, bias-misspecification falsifiers, four-way matched-budget cosine and entangled TFIM VQE ablations, figure datasets, and provenance metadata.",
   "upload_type": "software",
   "access_right": "open",
   "license": "MIT",
   "version": "1.0.0",
   "keywords": [
-    "variational-quantum-algorithms",
-    "anytime-valid",
-    "confidence-sequences",
-    "descent-certification",
-    "parameter-shift"
+    "reproducibility",
+    "scientific-computing"
   ],
   "creators": [
     {
