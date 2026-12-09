@@ -10,7 +10,7 @@ for cand in [OUT.parent, PAPER_DIR.parent / "_SHARED_Q1_STUDIO_V2"]:
     if (cand / "q1_figure_kit.py").exists():
         sys.path.insert(0, str(cand))
         break
-from q1_figure_kit import OI, apply_style, style_axes, ortho_callout, export_figure
+from q1_figure_kit import OI, apply_style, style_axes, ortho_callout, export_figure, place_top_legend
 
 apply_style(preset="ieee_journal", base_font=9.5, title_font=10.5, tick_font=9.0, legend_font=9.0)
 
@@ -20,7 +20,7 @@ pa_fd = [r for r in rows if r["panel"] == "a" and r["label"] == "False-descent d
 pa_ob = [r for r in rows if r["panel"] == "a" and r["label"] == "Final-obj diff"]
 pb = [r for r in rows if r["panel"] == "b"]
 
-fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.25, 3.15), gridspec_kw={"width_ratios": [1.05, 1.25]})
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.25, 3.55), gridspec_kw={"width_ratios": [1.05, 1.25]})
 
 # Panel (a): Matched-budget safety-progress trade-off (AQDC - FIXED)
 conds = [r["margin_or_cond"] for r in pa_fd]
@@ -43,7 +43,6 @@ ax1.set_xticks(x)
 ax1.set_xticklabels(conds, fontsize=9.0)
 ax1.set_ylim(-1.95, 1.32)
 ax1.set_ylabel("AQDC minus FIXED difference", fontsize=9.5)
-ax1.legend(loc="upper left", fontsize=9.0)
 ax1.set_title("(a) Safety\u2013Progress Trade-Off (Table IV)", fontsize=10.0, pad=6)
 style_axes(ax1, grid="major")
 ax1.xaxis.grid(False)
@@ -77,12 +76,12 @@ ax2.set_xlim(0.012, 0.218)
 ax2.set_ylim(20, 12000)
 ax2.set_xlabel(r"Effective bias margin $a = \gamma - \beta$", fontsize=9.5)
 ax2.set_ylabel("Min. expected shots per arm", fontsize=9.5)
-ax2.legend(loc="upper right", fontsize=9.0)
 ax2.set_title("(b) Sequential Sign-Testing Shot Bound", fontsize=10.0, pad=6)
 style_axes(ax2, grid="major")
 ax2.xaxis.grid(False)
 
 fig.tight_layout(w_pad=1.6)
+place_top_legend(fig, ncol=3, y=1.01, fontsize=8.6)
 export_figure(
     fig,
     OUT,

@@ -1,6 +1,6 @@
 {
-  "title": "Anytime-Valid Descent Certification for Finite-Shot Variational Quantum Learning Under Bounded Gradient Bias: Reproducibility Code, Benchmark Data, and Vector Figures (v1.0.0)",
-  "description": "Anytime-valid e-process calibration sweeps, bias-misspecification falsifiers, four-way matched-budget cosine and entangled TFIM VQE ablations, figure datasets, and provenance metadata.",
+  "title": "Anytime-Valid Descent Certification for Finite-Shot Variational Quantum Learning Under Bounded Gradient Bias \u2014 Reproducibility & Figure Artifact: Reproducibility Code, Benchmark Data, and Vector Figures (v1.0.0)",
+  "description": "Anytime-valid e-process calibration sweeps, finite-shot VQE checks, and figure pipelines.",
   "upload_type": "software",
   "access_right": "open",
   "license": "MIT",

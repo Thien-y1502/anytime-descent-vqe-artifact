@@ -1,8 +1,8 @@
-# Anytime-Valid Descent Certification for Finite-Shot Variational Quantum Learning Under Bounded Gradient Bias
+# Anytime-Valid Descent Certification for Finite-Shot Variational Quantum Learning Under Bounded Gradient Bias — Reproducibility & Figure Artifact
 
 **Public Reproducibility Code, Benchmark Data, and Publication Figure Artifact (`v1.0.0`)**
 
-Anytime-valid e-process calibration sweeps, bias-misspecification falsifiers, four-way matched-budget cosine and entangled TFIM VQE ablations, figure datasets, and provenance metadata.
+Anytime-valid e-process calibration sweeps, finite-shot VQE checks, and figure pipelines.
 
 ## Repository Structure
 

@@ -10,7 +10,7 @@ for cand in [OUT.parent, PAPER_DIR.parent / "_SHARED_Q1_STUDIO_V2"]:
     if (cand / "q1_figure_kit.py").exists():
         sys.path.insert(0, str(cand))
         break
-from q1_figure_kit import OI, apply_style, style_axes, ortho_callout, export_figure
+from q1_figure_kit import OI, apply_style, style_axes, ortho_callout, export_figure, place_top_legend
 
 apply_style(preset="ieee_journal", base_font=9.5, title_font=10.5, tick_font=9.0, legend_font=9.0)
 
@@ -21,7 +21,7 @@ rates = np.array([float(r["noncoverage_rate"]) for r in rows])
 lo = rates - np.array([float(r["ci_low"]) for r in rows])
 hi = np.array([float(r["ci_high"]) for r in rows]) - rates
 
-fig, ax = plt.subplots(figsize=(4.4, 2.95))
+fig, ax = plt.subplots(figsize=(4.4, 3.20))
 x = np.arange(len(methods))
 cols = [OI["blue"], OI["vermilion"]]
 bars = ax.bar(x, rates, width=0.50, yerr=[lo, hi], capsize=5, color=cols, edgecolor=OI["black"], linewidth=0.7, error_kw={"elinewidth": 1.3, "ecolor": OI["black"]})
@@ -44,12 +44,12 @@ ax.set_xticks(x)
 ax.set_xticklabels(methods, fontsize=9.2)
 ax.set_ylim(0, 0.094)
 ax.set_ylabel("Familywise noncoverage rate", fontsize=9.5)
-ax.legend(loc="upper left", fontsize=9.0)
 ax.set_title("Optional-Inspection Coverage (2,000 Trajectories)", fontsize=10.2, pad=6)
 style_axes(ax, grid="major")
 ax.xaxis.grid(False)
 
 fig.tight_layout()
+place_top_legend(fig, ncol=1, y=1.01, fontsize=9.0)
 export_figure(
     fig,
     OUT,
